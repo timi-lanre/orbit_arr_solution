@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_customer_arr
+    description: >
+      One Big Table combining the ARR snapshot and movement classification
+      at customer × month grain. This is the model Looker points at for
+      self-serve analytics. LEFT JOIN from movements preserves zero-ARR
+      months so churn is visible.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - customer_id
+            - month_end
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: month_end
+        tests: [not_null]
+      - name: movement_type
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "new",
+                  "expansion",
+                  "contraction",
+                  "churn",
+                  "reactivation",
+                  "no_change",
+                  "inactive",
+                ]

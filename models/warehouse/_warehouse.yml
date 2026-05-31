@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_customer_arr_monthly
+    description: "Snapshot fact. One row per customer per month. ARR rolled up from accounts."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns:
+            - customer_id
+            - month_end
+    columns:
+      - name: customer_id
+        tests: [not_null]
+      - name: arr
+        tests: [not_null]
+
+  - name: fct_customer_arr_movements
+    description: "Movement fact. One row per customer per month including zero-ARR months."
+    columns:
+      - name: movement_type
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "new",
+                  "expansion",
+                  "contraction",
+                  "churn",
+                  "reactivation",
+                  "no_change",
+                  "inactive",
+                ]
+
+  - name: rpt_arr_bridge_monthly
+    description: "Company-level ARR waterfall. recon_check must be 0."
+    columns:
+      - name: month_label
+        tests: [unique, not_null]
+
+  - name: rpt_arr_cohort_retention
+    description: "Cohort retention by acquisition month × months since acquisition."
