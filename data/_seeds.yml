@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: subscriptions
+    description: "Raw subscription billing records"
+    config:
+      column_types:
+        subscription_id: STRING
+        account_id: STRING
+        product_name: STRING
+        plan_type: STRING
+        start_date: DATE
+        end_date: DATE
+        monthly_arr: NUMERIC
+        seat_count: INT64
+
+  - name: accounts
+    description: "Customer account hierarchy — parent/child relationships"
+    config:
+      column_types:
+        account_id: STRING
+        account_name: STRING
+        parent_account_id: STRING

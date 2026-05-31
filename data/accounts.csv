@@ -1,0 +1,31 @@
+﻿account_id,account_name,parent_account_id
+A001,Pinnacle Industries,
+A002,Redwood Health Systems,
+A003,Cobalt Manufacturing,
+A004,Silverline Logistics,
+A005,Dune Energy Group,
+A006,Clearview Media,
+A007,Atlas Financial,
+A008,BrightPath Education,
+A009,Nexon Retail,
+A010,Meridian Consulting,
+A011,Pinnacle Industries - West,A001
+A012,Pinnacle Industries - East,A001
+A013,Cobalt Manufacturing NA,A003
+A014,Cobalt Manufacturing EU,A003
+A015,Silverline Freight,A004
+A016,Silverline Warehousing,A004
+A017,Dune Energy - Upstream,A005
+A018,Dune Energy - Downstream,A005
+A019,Atlas Financial - Advisory,A007
+A020,Atlas Financial - Wealth,A007
+A021,Verano Technologies,
+A022,Iron Gate Construction,
+A023,Luma Therapeutics,
+A024,Quartex Aerospace,
+A025,Fieldstone Agriculture,
+A026,Beacon Insurance Group,
+A027,Beacon Insurance - Commercial,A026
+A028,Beacon Insurance - Personal,A026
+A029,Trident Shipping,
+A030,Cascade Software,

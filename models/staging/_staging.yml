@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_subscriptions
+    description: "Cleaned subscriptions. ARR = monthly_arr × 12 derived here."
+    columns:
+      - name: subscription_id
+        tests: [unique, not_null]
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_accounts')
+              field: account_id
+      - name: product_name
+        tests:
+          - accepted_values:
+              values: ["Orbit Platform", "Orbit Analytics", "Orbit Connect"]
+      - name: plan_type
+        tests:
+          - accepted_values:
+              values: ["monthly", "annual"]
+      - name: arr
+        tests: [not_null]
+
+  - name: stg_accounts
+    description: "Accounts with customer_id resolved via COALESCE."
+    columns:
+      - name: account_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
